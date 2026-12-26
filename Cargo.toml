@@ -1,0 +1,72 @@
+[package]
+name = "otp-bar"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "A menu-bar OTP authenticator built with CPUI"
+
+[dependencies]
+cpui = "=0.4.3"
+cpui-desktop = "=0.4.3"
+cpui-notify = "=0.4.3"
+totp-rs = { version = "6", default-features = false, features = ["std", "otpauth", "zeroize"] }
+aes-gcm = "0.10"
+keyring = "4.2"
+rqrr = "0.11"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rand = "0.8"
+dirs = "7"
+data-encoding = "2"
+url = "2"
+arboard = "3"
+anyhow = "1"
+zeroize = "1"
+
+# Debug builds need optimized dependencies, otherwise animations are slow.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = true
+strip = true
+opt-level = "s"
+
+[package.metadata.packager]
+product-name = "OTP Bar"
+identifier = "dev.otpbar.otp-bar"
+description = "A menu-bar OTP authenticator."
+long-description = """
+OTP Bar keeps your TOTP/HOTP one-time codes in the macOS menu bar. Click the icon to see and copy a code, or open the window to add accounts, search, and import from an otpauth:// link or a QR screenshot. Secrets are encrypted with a key kept in the system keychain.
+"""
+authors = ["OTP Bar"]
+category = "Utility"
+icons = [
+    "assets/icons/32x32.png",
+    "assets/icons/64x64.png",
+    "assets/icons/128x128.png",
+    "assets/icons/256x256.png",
+    "assets/icons/512x512.png",
+    "assets/icons/icon.png",
+    "assets/icons/icon.icns",
+    "assets/icons/icon.ico",
+]
+before-packaging-command = "cargo build --release -p otp-bar"
+
+[package.metadata.packager.macos]
+minimum-system-version = "13.0"
+# 菜单栏应用：不显示 Dock 图标（Info.plist 的 LSUIElement）。
+background-app = true
+
+[package.metadata.packager.deb]
+package-name = "otp-bar"
+depends = [
+    "libx11-6",
+    "libx11-xcb1",
+    "libxcb1",
+    "libxkbcommon0",
+    "libxkbcommon-x11-0",
+    "libwayland-client0",
+    "fontconfig",
+]
