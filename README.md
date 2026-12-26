@@ -80,7 +80,7 @@ cargo packager --release --formats nsis          # Windows
 
 | Runner | 产物 |
 |---|---|
-| ubuntu-22.04 | `.deb` + `otp-bar_<version>_linux_x86_64.tar.gz` |
+| ubuntu-22.04 | `.deb` + `.AppImage` + `otp-bar_<version>_linux_x86_64.tar.gz` |
 | macos-14 (arm64) | `.dmg` + `.app.zip` |
 | macos-13 (x86_64) | `.dmg` + `.app.zip` |
 | windows-latest | NSIS 安装包 `.exe` |

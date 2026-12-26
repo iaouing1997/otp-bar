@@ -67,9 +67,14 @@ jobs:
       - name: Package (Linux)
         if: startsWith(matrix.os, 'ubuntu')
         run: |
-          cargo packager --release --formats deb
+          # 第一次运行下载 AppImage 工具；cargo-packager 0.11.8 下载的工具权限是 0744，
+          # 复制出的 AppRun 会被 appimagetool 拒收（要求至少 0755）。修正权限后再打包。
+          cargo packager --release --formats deb,appimage || true
+          chmod a+rx ~/.cache/.cargo-packager/AppImage/* 2>/dev/null || true
+          cargo packager --release --formats deb,appimage
           mkdir -p dist
           cp target/release/*.deb dist/ 2>/dev/null || true
+          cp target/release/*.AppImage dist/ 2>/dev/null || true
           tar -czf "dist/otp-bar_${VERSION}_linux_x86_64.tar.gz" -C target/release otp-bar
 
       - name: Package (macOS)
